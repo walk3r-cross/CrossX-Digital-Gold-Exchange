@@ -1,0 +1,88 @@
+/* Tailwind source file. Edit this, then rebuild app.css (see tailwind.config.js). */
+/* Fonts from the prototype, stored in assets/fonts so the site also works offline.
+   Both fonts are free to use (SIL Open Font License, see the LICENSE files). */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/inter-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; font-display: swap; src: url('../fonts/inter-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/jetbrains-mono-latin-600-normal.woff2') format('woff2'); }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-ink font-sans text-white antialiased; }
+}
+
+/* Reusable classes, matching the look of the UI prototype */
+@layer components {
+  /* ---------- Brand ---------- */
+  .brand        { @apply flex items-center gap-3 text-xl font-bold text-white no-underline; }
+  .brand-logo   { @apply h-8 w-auto; }
+
+  /* ---------- Top bar (login / register, like the prototype home page) ---------- */
+  .topbar       { @apply border-b border-ink-line; }
+  .topbar-inner { @apply mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5; }
+
+  /* ---------- Cards ---------- */
+  .card         { @apply rounded-2xl border border-ink-line bg-ink-card p-6; }
+  .card-title   { @apply text-lg font-semibold; }
+  .box          { @apply rounded-xl bg-ink-soft px-4 py-3; }        /* grey box inside a card */
+  .stat-label   { @apply text-sm text-muted; }
+  .stat-value   { @apply mt-2 font-mono text-[28px] font-semibold leading-none tracking-tight; }
+  .pill         { @apply inline-flex items-center gap-2 rounded-full border border-ink-line px-3.5 py-1.5 text-sm text-gray-300; }
+  .dot-live     { @apply inline-block h-2 w-2 rounded-full bg-up; }
+
+  /* ---------- Buttons ---------- */
+  .btn          { @apply inline-flex whitespace-nowrap items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-semibold transition
+                         focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/50; }
+  .btn-red      { @apply btn bg-brand text-white hover:bg-brand-dark; }
+  .btn-ghost    { @apply btn border border-ink-line bg-transparent text-white hover:bg-ink-soft; }
+  .btn-sm       { @apply px-4 py-2.5 text-sm; }
+  .btn-primary  { @apply btn-red w-full; }
+  .icon-btn     { @apply relative grid h-11 w-11 place-items-center rounded-xl border border-ink-line text-gray-300 hover:bg-ink-soft; }
+  .link         { @apply font-semibold text-gold hover:underline; }
+  .link-red     { @apply text-sm text-brand underline underline-offset-2 hover:text-red-400; }
+
+  /* ---------- Forms ---------- */
+  .label        { @apply mb-1.5 block text-sm font-medium text-gray-300; }
+  .input        { @apply w-full rounded-xl border border-ink-line bg-ink-soft px-4 py-3 text-white
+                         placeholder-gray-500 outline-none transition
+                         focus:border-gold focus:ring-2 focus:ring-gold/25; }
+  .hint         { @apply text-sm text-muted; }
+
+  /* ---------- Messages ---------- */
+  .alert        { @apply mt-5 rounded-xl border px-4 py-3 text-sm; }
+  .alert-success{ @apply border-up/40 bg-up/10 text-up; }
+  .alert-danger { @apply border-brand/60 bg-brand/15 text-red-300; }
+
+  /* ---------- Dashboard sidebar (like the prototype) ---------- */
+  .side-link    { @apply flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-3 text-[15px] text-gray-300 transition hover:bg-ink-soft hover:text-white; }
+  .side-link svg{ @apply h-5 w-5 shrink-0 text-gray-400; }
+  .side-link.active     { @apply bg-brand-soft font-medium text-white; }
+  .side-link.active svg { @apply text-brand; }
+
+  /* ---------- Tables ---------- */
+  .table        { @apply w-full text-left text-[15px]; }
+  .table th     { @apply whitespace-nowrap px-3 pb-3 text-sm font-medium text-muted; }
+  .table td     { @apply whitespace-nowrap border-t border-ink-line px-3 py-4; }
+
+  /* ---------- Order status badges ---------- */
+  .badge            { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize; }
+  .badge-pending    { @apply bg-gold/15 text-gold; }
+  .badge-completed  { @apply bg-up/15 text-up; }
+  .badge-cancelled  { @apply bg-ink-soft text-muted; }
+  .badge-failed     { @apply bg-brand/20 text-red-300; }
+
+  /* ---------- Chart range tabs (1D 1W 1M 1Y) ---------- */
+  .tabs         { @apply inline-flex rounded-full border border-ink-line p-1; }
+  .tab          { @apply rounded-full px-3.5 py-1.5 text-sm text-gray-400 hover:text-white; }
+  .tab.active   { @apply bg-ink-soft font-semibold text-white; }
+}
+
+/* The date picker icon is dark by default; make it visible on the dark theme */
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .7; }
